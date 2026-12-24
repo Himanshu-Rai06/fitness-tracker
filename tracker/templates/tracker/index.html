@@ -1,67 +1,14 @@
-{% load static %}
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fitness Tracker — Home</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'tracker/SECstyle.css' %}">
-</head>
-
-<body id="page-home">
-
-<header class="header">
-    <div class="header-content">
-        <h1>Fitness Tracker</h1>
-    </div>
-    <nav class="nav">
-        <a href="{% url 'home' %}" class="nav-link">Home</a>
-        <a href="{% url 'goals' %}" class="nav-link">Goals & Progress</a>
-        <a href="{% url 'profile' %}" class="nav-link">Profile</a>
-    </nav>
-</header>
-
-<main>
-    <section id="home">
-
-        <div class="card">
-            <h2>Welcome!</h2>
-            <p class="card-subtitle">
-                Track your workouts, monitor progress, and stay motivated.
-            </p>
-            <button class="button welcome-button">Start Tracking</button>
-        </div>
-
-        <div class="card">
-            <h2>Today's Summary</h2>
-
-            <div class="stats-grid">
-                <div class="inner-box">
-                    <p class="stat-label">Steps</p>
-                    <strong class="stat-value steps">0</strong>
-                </div>
-
-                <div class="inner-box">
-                    <p class="stat-label">Calories Burned</p>
-                    <strong class="stat-value calories">0</strong>
-                </div>
-
-                <div class="inner-box">
-                    <p class="stat-label">Workout Time</p>
-                    <strong class="stat-value time">0 mins</strong>
-                </div>
-            </div>
-        </div>
-
-    </section>
-</main>
-
-<footer class="footer">
-    <p>© 2025 Fitness Tracker Project</p>
-</footer>
-
-<script src="{% static 'tracker/SECscript.js' %}"></script>
-</body>
-</html>
+{% extends 'tracker/base.html' %}
+{% block content %}
+<h1>Today</h1>
+<div class="stats">
+    <div class="hero"><strong>{{ calories }}</strong><span>calories burned (estimate)</span></div>
+    <div><strong>{{ minutes }}</strong><span>workout minutes</span></div>
+    <div><strong>{{ steps }}</strong><span>steps</span></div>
+</div>
+<a class="button" href="{% url 'goals' %}">Start tracking</a>
+<form method="post" class="card">
+    {% csrf_token %}{{ form.as_p }}
+    <button class="button">Save steps</button>
+</form>
+{% endblock %}

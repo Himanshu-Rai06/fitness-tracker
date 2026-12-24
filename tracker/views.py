@@ -1,13 +1,86 @@
-from django.shortcuts import render
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.core.paginator import Paginator
+from django.db.models import Sum
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from . import services
+from .forms import ProfileForm, StepsForm, WorkoutForm
+from .models import DailySteps, Profile, Workout
 
 
+def today_workouts(user):
+    return Workout.objects.filter(user=user, created_at__date=timezone.localdate())
+
+
+def signup(request):
+    form = UserCreationForm(request.POST or None)
+    if form.is_valid():
+        login(request, form.save())
+        return redirect('profile')
+    return render(request, 'registration/signup.html', {'form': form})
+
+
+@login_required
 def home(request):
-    return render(request, 'tracker/index.html')
+    today = timezone.localdate()
+    row = DailySteps.objects.filter(user=request.user, date=today).first()
+    form = StepsForm(request.POST or None)
+    if form.is_valid():
+        DailySteps.objects.update_or_create(
+            user=request.user, date=today, defaults=form.cleaned_data)
+        return redirect('home')
+    workouts = today_workouts(request.user)
+    totals = workouts.aggregate(cal=Sum('calories'))
+    return render(request, 'tracker/index.html', {
+        'steps': row.steps if row else 0,
+        'calories': totals['cal'] or 0,
+        'minutes': sum(services.minutes(w.duration_seconds) for w in workouts),
+        'form': form,
+    })
 
 
+@login_required
 def goals(request):
-    return render(request, 'tracker/goals.html')
+    profile, _ = Profile.objects.get_or_create(user=request.user)
+    form = WorkoutForm(request.POST or None)
+    if form.is_valid():
+        workout = form.save(commit=False)
+        workout.user = request.user
+        workout.calories = services.calories(workout.type, workout.duration_seconds)
+        workout.save()
+        return redirect('goals')
+    burned = today_workouts(request.user).aggregate(t=Sum('calories'))['t'] or 0
+    history = Paginator(Workout.objects.filter(user=request.user), 10)
+    return render(request, 'tracker/goals.html', {
+        'burned': burned,
+        'goal': profile.calorie_goal,
+        'percent': min(100, burned * 100 // profile.calorie_goal),
+        'page': history.get_page(request.GET.get('page')),
+        'types': Workout.TYPES,
+    })
 
 
+@login_required
+@require_POST
+def delete_workout(request, pk):
+    get_object_or_404(Workout, pk=pk, user=request.user).delete()
+    return redirect('goals')
+
+
+@login_required
 def profile(request):
-    return render(request, 'tracker/profile.html')
+    obj, _ = Profile.objects.get_or_create(user=request.user)
+    form = ProfileForm(request.POST or None, instance=obj,
+                       initial={'name': request.user.first_name})
+    if form.is_valid():
+        form.save()
+        request.user.first_name = form.cleaned_data['name']
+        request.user.save(update_fields=['first_name'])
+        return redirect('profile')
+    saved = Profile.objects.get(pk=obj.pk)
+    return render(request, 'tracker/profile.html', {
+        'form': form, 'bmi': services.bmi(saved.height_cm, saved.weight_kg)})

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fitness Tracker{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+<header>
+    <a class="brand" href="{% url 'home' %}">Fitness Tracker</a>
+    {% if user.is_authenticated %}
+    {% with page_name=request.resolver_match.url_name %}
+    <nav>
+        <a href="{% url 'home' %}" {% if page_name == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'goals' %}" {% if page_name == 'goals' %}class="active"{% endif %}>Goals</a>
+        <a href="{% url 'profile' %}" {% if page_name == 'profile' %}class="active"{% endif %}>Profile</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form>
+    </nav>
+    {% endwith %}
+    {% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
