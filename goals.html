@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker — Goals & Progress</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="SECstyle.css">
+</head>
+
+<body id="page-goals">
+
+<header class="header">
+    <div class="header-content">
+        <h1>Fitness Tracker</h1>
+    </div>
+    <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="goals.html" class="nav-link">Goals & Progress</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+    </nav>
+</header>
+
+<main>
+    <section id="goals-progress" class="card">
+        <h2>Your Goals & Progress</h2>
+
+        <div class="goal">
+            <p id="calorie-goal-label" class="goal-label">Calories Burned: 0 / 2000</p>
+
+            <div class="progress-container">
+                <div id="calorie-progress-bar" class="progress-bar">0%</div>
+            </div>
+        </div>
+
+        <button class="button add-workout-btn">Add Workout</button>
+
+        <hr class="divider">
+
+        <h3>Recent Progress</h3>
+
+        <div class="card">
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </section>
+</main>
+
+<!-- Workout Modal -->
+<div id="workout-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close-btn">&times;</span>
+
+        <!-- Selection View -->
+        <div id="modal-selection-view">
+            <h3 class="modal-title">Log a New Workout</h3>
+
+            <div class="modal-form-group">
+                <label for="workout-type">1. Select Workout Type</label>
+                <select id="workout-type">
+                    <option value="" disabled selected>Select workout</option>
+                    <option value="walking">Walking</option>
+                    <option value="running">Running</option>
+                    <option value="cycling">Cycling</option>
+                    <option value="weightlifting">Weightlifting</option>
+                    <option value="swimming">Swimming</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="modal-form-group">
+                <label>2. Start the Timer</label>
+                <button id="start-tracking-btn" class="button">Start Tracking</button>
+            </div>
+        </div>
+
+        <!-- Tracker View -->
+        <div id="modal-tracker-view" class="hidden">
+            <h3 id="current-workout-display" class="modal-title">Tracking...</h3>
+
+            <p id="modal-timer-display" class="modal-timer">00:00:00</p>
+
+            <div class="modal-tracker-buttons">
+                <button id="pause-tracking-btn" class="button">Pause</button>
+                <button id="stop-tracking-btn" class="button stop-btn">Stop & Calculate</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© 2025 Fitness Tracker Project</p>
+</footer>
+
+<script src="SECscript.js"></script>
+</body>
+</html>

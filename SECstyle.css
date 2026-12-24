@@ -1,0 +1,386 @@
+/* -----------------------------------------------------
+   General Layout
+----------------------------------------------------- */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0F172A;        
+    color: #E2E8F0;             
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+main {
+    padding: 1rem 2rem;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: #fff;
+}
+
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.875rem; margin-bottom: 1.5rem; }
+h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+p { margin-top: 0; color: #CBD5E1; }
+
+
+/* -----------------------------------------------------
+   Reusable Components
+----------------------------------------------------- */
+
+.card {
+    background: #1E293B;             
+    padding: 1.5rem 2rem;
+    margin: 1.5rem auto;
+    width: 92%;
+    max-width: 48rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.inner-box {
+    background: #334155;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.button {
+    background: #4F46E5;
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.button:hover {
+    background: #6366F1;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+}
+
+.text-small {
+    font-size: 0.875rem;
+    color: #94A3B8;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 1.5rem 0;
+}
+
+
+/* -----------------------------------------------------
+   Header + Navigation
+----------------------------------------------------- */
+
+.header {
+    background: #1E293B;
+    padding: 1.25rem;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav { margin-top: 0.75rem; }
+
+.nav a {
+    color: #CBD5E1;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0.75rem;
+    text-decoration: none;
+}
+
+.nav a:hover { color: #fff; }
+
+.nav a.active {
+    color: #fff;
+    border-bottom: 2px solid #6366F1;
+    padding-bottom: 0.15rem;
+}
+
+
+/* -----------------------------------------------------
+   Home Page
+----------------------------------------------------- */
+
+#home {
+    margin: 1.5rem auto;
+    width: 92%;
+    max-width: 48rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#home .card {
+    width: 100%;
+    margin: 0;
+}
+
+.card-subtitle {
+    font-size: 1.125rem;
+    color: #CBD5E1;
+    margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    font-size: 1.125rem;
+}
+
+.stat-label {
+    color: #94A3B8;
+    font-size: 1rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-value.steps { color: #818CF8; }
+.stat-value.calories { color: #4ADE80; }
+.stat-value.time { color: #FB923C; }
+
+
+/* -----------------------------------------------------
+   Goals & Progress Page
+----------------------------------------------------- */
+
+.goal { margin-bottom: 1.5rem; text-align: left; }
+
+.goal-label {
+    font-size: 1.125rem;
+    color: #CBD5E1;
+    margin-bottom: 0.5rem;
+}
+
+.progress-container {
+    background: #334155;
+    height: 1.25rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.progress-bar {
+    background: #4F46E5;
+    height: 100%;
+    border-radius: 9999px;
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+}
+
+.progress-list {
+    max-width: 28rem;
+    margin: 1rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.progress-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.progress-item.success svg { color: #22C55E; }
+.progress-item.warning svg { color: #EAB308; }
+
+
+/* -----------------------------------------------------
+   Profile Page
+----------------------------------------------------- */
+
+.profile-avatar {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 9999px;
+    margin: 0 auto 1.5rem;
+    border: 4px solid #6366F1;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.profile-avatar:hover {
+    filter: brightness(1.1) opacity(0.9);
+}
+
+.profile-name { font-weight: 600; margin-bottom: 0.25rem; }
+.profile-joined { color: #94A3B8; font-size: 1.125rem; margin-bottom: 1.5rem; }
+
+.profile-details {
+    max-width: 28rem;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.profile-details .inner-box p {
+    margin: 0;
+    font-size: 1.125rem;
+    color: #F1F5F9;
+}
+
+.profile-edit-btn.save-mode { background: #22C55E; }
+.profile-edit-btn.save-mode:hover { background: #16A34A; }
+
+.editable-field {
+    background: #334155;
+    outline: 1px solid #4F46E5;
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+}
+
+
+/* -----------------------------------------------------
+   Modal (Add Workout + Timer)
+----------------------------------------------------- */
+
+.modal {
+    display: none;
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    padding-top: 60px;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #1E293B;
+    width: 90%;
+    max-width: 400px;
+    margin: 5% auto;
+    padding: 2rem;
+    border: 1px solid #334155;
+    border-radius: 0.75rem;
+    position: relative;
+}
+
+.modal-close-btn {
+    position: absolute;
+    right: 1.25rem;
+    top: 0.75rem;
+    font-size: 1.75rem;
+    cursor: pointer;
+    color: #94A3B8;
+}
+
+.modal-close-btn:hover { color: #fff; }
+
+.modal-title {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.modal-form-group { margin-bottom: 1.5rem; }
+
+.modal-form-group label {
+    color: #CBD5E1;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.modal-form-group input,
+.modal-form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 0.5rem;
+    color: #F1F5F9;
+}
+
+.modal-content .button { width: 100%; }
+
+.hidden { display: none; }
+
+.modal-timer {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    margin: 1.5rem 0;
+}
+
+.modal-tracker-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.modal-tracker-buttons .button {
+    flex: 1;
+}
+
+.button.stop-btn { background: #EF4444; }
+.button.stop-btn:hover { background: #DC2626; }
+
+.button.resume-mode { background: #22C55E; }
+.button.resume-mode:hover { background: #16A34A; }
+
+
+/* -----------------------------------------------------
+   Workout History
+----------------------------------------------------- */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.history-item {
+    background: #334155;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    color: #E2E8F0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.history-item strong { color: #fff; }
+
+
+/* -----------------------------------------------------
+   Responsive
+----------------------------------------------------- */
+
+@media (min-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 768px) {
+    main { padding: 2rem; }
+    .card { padding: 2rem; }
+}
