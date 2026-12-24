@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
     <title>Fitness Tracker — Goals & Progress</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="SECstyle.css">
+    <link rel="stylesheet" href="{% static 'tracker/SECstyle.css' %}">
 </head>
 
 <body id="page-goals">
@@ -16,9 +17,9 @@
         <h1>Fitness Tracker</h1>
     </div>
     <nav class="nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="goals.html" class="nav-link">Goals & Progress</a>
-        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="{% url 'home' %}" class="nav-link">Home</a>
+        <a href="{% url 'goals' %}" class="nav-link">Goals & Progress</a>
+        <a href="{% url 'profile' %}" class="nav-link">Profile</a>
     </nav>
 </header>
 
@@ -93,6 +94,6 @@
     <p>© 2025 Fitness Tracker Project</p>
 </footer>
 
-<script src="SECscript.js"></script>
+<script src="{% static 'tracker/SECscript.js' %}"></script>
 </body>
 </html>

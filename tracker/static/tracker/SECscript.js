@@ -52,7 +52,7 @@ const qs = sel => document.querySelector(sel);
 const qsa = sel => [...document.querySelectorAll(sel)];
 
 function highlightNav() {
-    const current = location.pathname.split("/").pop() || "index.html";
+    const current = location.pathname;
     qsa(".nav-link").forEach(a => {
         a.classList.toggle("active", a.getAttribute("href") === current);
     });
@@ -66,7 +66,7 @@ function initHomePage() {
     qs(".stat-value.time").textContent = state.workoutMinutes + " mins";
 
     const btn = qs(".welcome-button");
-    if (btn) btn.onclick = () => location.href = "goals.html";
+    if (btn) btn.onclick = () => location.href = "/goals/";
 }
 
 // WORKOUT HISTORY ------------------------------------------------------
