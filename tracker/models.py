@@ -11,6 +11,7 @@ class Profile(models.Model):
         max_digits=5, decimal_places=1, null=True, blank=True,
         validators=[MinValueValidator(20), MaxValueValidator(400)])
     calorie_goal = models.PositiveIntegerField(default=2000, validators=[MinValueValidator(1)])
+    avatar = models.ImageField(upload_to='avatars/', blank=True)
 
 
 class Workout(models.Model):

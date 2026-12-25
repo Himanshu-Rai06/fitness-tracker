@@ -20,7 +20,7 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = Profile
-        fields = ['height_cm', 'weight_kg', 'calorie_goal']
+        fields = ['avatar', 'height_cm', 'weight_kg', 'calorie_goal']
         labels = {'height_cm': 'Height (cm)', 'weight_kg': 'Weight (kg)',
                   'calorie_goal': 'Daily calorie goal'}
 

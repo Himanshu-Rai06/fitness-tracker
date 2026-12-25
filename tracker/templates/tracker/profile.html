@@ -1,8 +1,9 @@
 {% extends 'tracker/base.html' %}
 {% block content %}
+{% if avatar %}<img src="{{ avatar.url }}" alt="Your avatar" width="120" height="120" style="border-radius:50%;object-fit:cover">{% endif %}
 <h1>{{ user.first_name|default:user.username }}</h1>
 <p>Joined {{ user.date_joined|date:"M Y" }}. BMI: {{ bmi|default:"add your height and weight" }}</p>
-<form method="post" class="card">
+<form method="post" enctype="multipart/form-data" class="card">
     {% csrf_token %}{{ form.as_p }}
     <button class="button">Save profile</button>
 </form>

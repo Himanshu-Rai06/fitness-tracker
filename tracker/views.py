@@ -74,7 +74,7 @@ def delete_workout(request, pk):
 @login_required
 def profile(request):
     obj, _ = Profile.objects.get_or_create(user=request.user)
-    form = ProfileForm(request.POST or None, instance=obj,
+    form = ProfileForm(request.POST or None, request.FILES or None, instance=obj,
                        initial={'name': request.user.first_name})
     if form.is_valid():
         form.save()
@@ -83,7 +83,8 @@ def profile(request):
         return redirect('profile')
     saved = Profile.objects.get(pk=obj.pk)
     return render(request, 'tracker/profile.html', {
-        'form': form, 'bmi': services.bmi(saved.height_cm, saved.weight_kg)})
+        'form': form, 'avatar': saved.avatar,
+        'bmi': services.bmi(saved.height_cm, saved.weight_kg)})
 
 @login_required
 def workout_form(request, pk=None):
