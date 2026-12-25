@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from . import services
-from .forms import ProfileForm, StepsForm, WorkoutForm
+from .forms import ManualWorkoutForm, ProfileForm, StepsForm, WorkoutForm
 from .models import DailySteps, Profile, Workout
 
 
@@ -84,3 +84,20 @@ def profile(request):
     saved = Profile.objects.get(pk=obj.pk)
     return render(request, 'tracker/profile.html', {
         'form': form, 'bmi': services.bmi(saved.height_cm, saved.weight_kg)})
+
+@login_required
+def workout_form(request, pk=None):
+    if pk:
+        workout = get_object_or_404(Workout, pk=pk, user=request.user)
+        initial = {'minutes': services.minutes(workout.duration_seconds)}
+    else:
+        workout = Workout(user=request.user)
+        initial = {}
+    form = ManualWorkoutForm(request.POST or None, instance=workout, initial=initial)
+    if form.is_valid():
+        workout = form.save(commit=False)
+        workout.duration_seconds = form.cleaned_data['minutes'] * 60
+        workout.calories = services.calories(workout.type, workout.duration_seconds)
+        workout.save()
+        return redirect('goals')
+    return render(request, 'tracker/workout_form.html', {'form': form, 'editing': pk})

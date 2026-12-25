@@ -23,3 +23,10 @@ class ProfileForm(forms.ModelForm):
         fields = ['height_cm', 'weight_kg', 'calorie_goal']
         labels = {'height_cm': 'Height (cm)', 'weight_kg': 'Weight (kg)',
                   'calorie_goal': 'Daily calorie goal'}
+
+class ManualWorkoutForm(forms.ModelForm):
+    minutes = forms.IntegerField(min_value=1, max_value=1440)
+
+    class Meta:
+        model = Workout
+        fields = ['type']

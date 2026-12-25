@@ -33,3 +33,9 @@ class WorkoutTests(TestCase):
             reverse('delete_workout', args=[self.workout.pk]))
         self.assertEqual(response.status_code, 404)
         self.assertTrue(Workout.objects.filter(pk=self.workout.pk).exists())
+
+    def test_cannot_edit_others_workouts(self):
+        self.client.force_login(self.bob)
+        response = self.client.get(
+            reverse('edit_workout', args=[self.workout.pk]))
+        self.assertEqual(response.status_code, 404)
