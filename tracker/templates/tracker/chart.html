@@ -1,0 +1,6 @@
+<section class="card">
+    <h2>Last 7 days</h2>
+    <div class="chart">
+        {% for d in week %}<div><small>{{ d.cal }}</small><i style="height:{{ d.height }}%"></i><small>{{ d.day }}</small></div>{% endfor %}
+    </div>
+</section>

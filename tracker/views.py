@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
@@ -14,6 +16,16 @@ from .models import DailySteps, Profile, Workout
 
 def today_workouts(user):
     return Workout.objects.filter(user=user, created_at__date=timezone.localdate())
+
+
+def week(user):
+    today = timezone.localdate()
+    days = [today - timedelta(days=n) for n in range(6, -1, -1)]
+    totals = [Workout.objects.filter(user=user, created_at__date=d)
+              .aggregate(t=Sum('calories'))['t'] or 0 for d in days]
+    top = max(totals) or 1
+    return [{'day': d.strftime('%a'), 'cal': c, 'height': c * 100 // top}
+            for d, c in zip(days, totals)]
 
 
 def signup(request):
@@ -34,11 +46,11 @@ def home(request):
             user=request.user, date=today, defaults=form.cleaned_data)
         return redirect('home')
     workouts = today_workouts(request.user)
-    totals = workouts.aggregate(cal=Sum('calories'))
     return render(request, 'tracker/index.html', {
         'steps': row.steps if row else 0,
-        'calories': totals['cal'] or 0,
+        'calories': workouts.aggregate(t=Sum('calories'))['t'] or 0,
         'minutes': sum(services.minutes(w.duration_seconds) for w in workouts),
+        'week': week(request.user),
         'form': form,
     })
 
@@ -54,21 +66,27 @@ def goals(request):
         workout.save()
         return redirect('goals')
     burned = today_workouts(request.user).aggregate(t=Sum('calories'))['t'] or 0
-    history = Paginator(Workout.objects.filter(user=request.user), 10)
     return render(request, 'tracker/goals.html', {
         'burned': burned,
         'goal': profile.calorie_goal,
         'percent': min(100, burned * 100 // profile.calorie_goal),
-        'page': history.get_page(request.GET.get('page')),
+        'week': week(request.user),
         'types': Workout.TYPES,
     })
+
+
+@login_required
+def history(request):
+    pages = Paginator(Workout.objects.filter(user=request.user), 8)
+    return render(request, 'tracker/history.html',
+                  {'page': pages.get_page(request.GET.get('page'))})
 
 
 @login_required
 @require_POST
 def delete_workout(request, pk):
     get_object_or_404(Workout, pk=pk, user=request.user).delete()
-    return redirect('goals')
+    return redirect('history')
 
 
 @login_required
@@ -86,6 +104,7 @@ def profile(request):
         'form': form, 'avatar': saved.avatar,
         'bmi': services.bmi(saved.height_cm, saved.weight_kg)})
 
+
 @login_required
 def workout_form(request, pk=None):
     if pk:
@@ -100,5 +119,5 @@ def workout_form(request, pk=None):
         workout.duration_seconds = form.cleaned_data['minutes'] * 60
         workout.calories = services.calories(workout.type, workout.duration_seconds)
         workout.save()
-        return redirect('goals')
+        return redirect('history')
     return render(request, 'tracker/workout_form.html', {'form': form, 'editing': pk})

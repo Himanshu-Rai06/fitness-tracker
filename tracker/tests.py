@@ -24,7 +24,7 @@ class WorkoutTests(TestCase):
 
     def test_cannot_see_others_workouts(self):
         self.client.force_login(self.bob)
-        response = self.client.get(reverse('goals'))
+        response = self.client.get(reverse('history'))
         self.assertEqual(len(response.context['page']), 0)
 
     def test_cannot_delete_others_workouts(self):

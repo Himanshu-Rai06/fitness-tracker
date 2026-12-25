@@ -1,14 +1,8 @@
 {% extends 'tracker/base.html' %}
 {% load static %}
 {% block content %}
-<h1>Goals and progress</h1>
-<section class="card">
-    <p>{{ burned }} of {{ goal }} calories today ({{ percent }}%)</p>
-    <progress value="{{ percent }}" max="100"></progress>
-</section>
-<section class="card">
-    <h2>Log a workout</h2>
-    <form method="post" id="workout-form">
+<div class="split">
+    <form method="post" id="workout-form" class="card">
         {% csrf_token %}
         <label for="type">Workout type</label>
         <select name="type" id="type" required>
@@ -16,23 +10,28 @@
             {% for value, label in types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
         </select>
         <input type="hidden" name="duration_seconds" id="duration">
+        <div id="stage" aria-hidden="true">
+            <svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3">
+                <circle class="wheel" cx="25" cy="48" r="18" stroke-dasharray="14 5"/>
+                <circle class="wheel" cx="95" cy="48" r="18" stroke-dasharray="14 5"/>
+                <path d="M25 48L45 22H78L60 48H25M45 22L60 48M95 48L74 12H86M38 20H52"/>
+            </svg>
+            <span id="emoji">💪</span>
+        </div>
         <p id="timer">00:00:00</p>
-        <button type="button" class="button" id="toggle">Start</button>
-        <button type="button" class="button stop" id="stop" disabled>Stop and save</button>
+        <div class="pair">
+            <button type="button" class="button" id="toggle">Start</button>
+            <button type="button" class="button stop" id="stop" disabled>Stop and save</button>
+        </div>
     </form>
-</section>
-<h2>History</h2>
-<p><a href="{% url 'add_workout' %}">Add a workout manually</a></p>
-{% for w in page %}
-<div class="row">
-    <div><b>{{ w.get_type_display }}</b><br><small>{{ w.created_at|date:"d M, H:i" }}, {% widthratio w.duration_seconds 60 1 %} min, {{ w.calories }} cal</small></div>
-    <a href="{% url 'edit_workout' w.pk %}">Edit</a>
-    <form method="post" action="{% url 'delete_workout' w.pk %}">{% csrf_token %}<button class="link">Delete</button></form>
+    <div>
+        <section class="card">
+            <h2>Today’s goal</h2>
+            <p>{{ burned }} of {{ goal }} calories</p>
+            <progress value="{{ percent }}" max="100"></progress>
+        </section>
+        {% include 'tracker/chart.html' %}
+    </div>
 </div>
-{% empty %}
-<p>No workouts yet. Start the timer to log your first one.</p>
-{% endfor %}
-{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Newer</a>{% endif %}
-{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Older</a>{% endif %}
 <script src="{% static 'tracker/app.js' %}"></script>
 {% endblock %}

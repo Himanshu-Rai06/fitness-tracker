@@ -1,14 +1,17 @@
 {% extends 'tracker/base.html' %}
 {% block content %}
-<h1>Today</h1>
-<div class="stats">
-    <div class="hero"><strong>{{ calories }}</strong><span>calories burned (estimate)</span></div>
-    <div><strong>{{ minutes }}</strong><span>workout minutes</span></div>
-    <div><strong>{{ steps }}</strong><span>steps</span></div>
+<div class="split">
+    <div>
+        <section class="card hero"><strong class="big">{{ calories }}</strong>calories burned today</section>
+        <div class="pair">
+            <div class="card"><strong class="big">{{ minutes }}</strong>minutes</div>
+            <div class="card"><strong class="big">{{ steps }}</strong>steps</div>
+        </div>
+        <a class="button wide" href="{% url 'goals' %}">Start workout</a>
+    </div>
+    <div>
+        {% include 'tracker/chart.html' %}
+        <form method="post" class="card">{% csrf_token %}{{ form.as_p }}<button class="button">Save steps</button></form>
+    </div>
 </div>
-<a class="button" href="{% url 'goals' %}">Start tracking</a>
-<form method="post" class="card">
-    {% csrf_token %}{{ form.as_p }}
-    <button class="button">Save steps</button>
-</form>
 {% endblock %}

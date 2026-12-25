@@ -1,10 +1,23 @@
 {% extends 'tracker/base.html' %}
 {% block content %}
-{% if avatar %}<img src="{{ avatar.url }}" alt="Your avatar" width="120" height="120" style="border-radius:50%;object-fit:cover">{% endif %}
-<h1>{{ user.first_name|default:user.username }}</h1>
-<p>Joined {{ user.date_joined|date:"M Y" }}. BMI: {{ bmi|default:"add your height and weight" }}</p>
-<form method="post" enctype="multipart/form-data" class="card">
-    {% csrf_token %}{{ form.as_p }}
-    <button class="button">Save profile</button>
+<form method="post" enctype="multipart/form-data" class="split">
+    {% csrf_token %}
+    <section class="card center">
+        <label class="photo" title="Change photo">
+            {% if avatar %}<img class="avatar" src="{{ avatar.url }}" alt="Change photo">{% else %}<span class="avatar">+</span>{% endif %}
+            <input type="file" name="avatar" accept="image/*" onchange="this.form.requestSubmit()">
+        </label>
+        <h1>{{ user.first_name|default:user.username }}</h1>
+        <p>Tap the photo to change it</p>
+        <p>BMI: {{ bmi|default:"add height and weight" }}</p>
+    </section>
+    <section class="card">
+        {{ form.errors }}
+        <p>{{ form.name.label_tag }}{{ form.name }}</p>
+        <div class="pair"><p>{{ form.height_cm.label_tag }}{{ form.height_cm }}</p><p>{{ form.weight_kg.label_tag }}{{ form.weight_kg }}</p></div>
+        <p>{{ form.calorie_goal.label_tag }}{{ form.calorie_goal }}</p>
+        <button class="button wide">Save profile</button>
+    </section>
 </form>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form>
 {% endblock %}

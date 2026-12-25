@@ -1,6 +1,8 @@
 const form = document.querySelector('#workout-form');
 const toggle = document.querySelector('#toggle');
 const stop = document.querySelector('#stop');
+const stage = document.querySelector('#stage');
+const icons = { walking: '🚶', running: '🏃', weightlifting: '🏋️', swimming: '🏊' };
 let saved = 0, startedAt = null;
 
 const seconds = () => Math.floor((saved + (startedAt ? Date.now() - startedAt : 0)) / 1000);
@@ -12,17 +14,22 @@ setInterval(() => {
             .map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
 }, 250);
 
+form.type.onchange = () => {
+    stage.classList.toggle('cycling', form.type.value === 'cycling');
+    document.querySelector('#emoji').textContent = icons[form.type.value] || '💪';
+};
+
 toggle.onclick = () => {
     if (!form.type.reportValidity()) return;
     if (startedAt) {
         saved += Date.now() - startedAt;
         startedAt = null;
-        toggle.textContent = 'Resume';
     } else {
         startedAt = Date.now();
-        toggle.textContent = 'Pause';
         stop.disabled = false;
     }
+    toggle.textContent = startedAt ? 'Pause' : 'Resume';
+    stage.classList.toggle('active-timer', !!startedAt);
 };
 
 stop.onclick = () => {

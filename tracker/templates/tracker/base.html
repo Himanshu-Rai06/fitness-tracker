@@ -3,25 +3,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Fitness Tracker{% endblock %}</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fitness Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
 </head>
 <body>
 <header>
     <a class="brand" href="{% url 'home' %}">Fitness Tracker</a>
-    {% if user.is_authenticated %}
-    {% with page_name=request.resolver_match.url_name %}
+    {% if user.is_authenticated %}{% with p=request.resolver_match.url_name %}
     <nav>
-        <a href="{% url 'home' %}" {% if page_name == 'home' %}class="active"{% endif %}>Home</a>
-        <a href="{% url 'goals' %}" {% if page_name == 'goals' %}class="active"{% endif %}>Goals</a>
-        <a href="{% url 'profile' %}" {% if page_name == 'profile' %}class="active"{% endif %}>Profile</a>
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form>
+        <a href="{% url 'home' %}" {% if p == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{% url 'goals' %}" {% if p == 'goals' %}class="active"{% endif %}>Train</a>
+        <a href="{% url 'history' %}" {% if p == 'history' %}class="active"{% endif %}>History</a>
+        <a href="{% url 'together' %}" {% if p == 'together' %}class="active"{% endif %}>Together</a>
+        <a href="{% url 'profile' %}" {% if p == 'profile' %}class="active"{% endif %}>Profile</a>
     </nav>
-    {% endwith %}
-    {% endif %}
+    {% endwith %}{% endif %}
 </header>
-<main>{% block content %}{% endblock %}</main>
+<main>
+    {% for m in messages %}<p class="card">{{ m }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+</main>
 </body>
 </html>

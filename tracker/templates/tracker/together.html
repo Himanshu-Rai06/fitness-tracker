@@ -1,0 +1,38 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+<div class="split">
+<div>
+    <section class="card"><h2>Your code</h2><strong class="big">{{ profile.code }}</strong>Give it to a friend. Nothing is shared until you accept their request.</section>
+    <form method="post" class="card">{% csrf_token %}
+        <label for="code">Friend’s code</label><input name="code" id="code" required maxlength="12">
+        <button class="button" name="action" value="invite">Send request</button>
+    </form>
+    <form method="post" class="card">{% csrf_token %}
+        <h2>What friends see about your day</h2>
+        <p><label><input type="checkbox" name="share_calories" {% if profile.share_calories %}checked{% endif %}> Calories</label></p>
+        <p><label><input type="checkbox" name="share_minutes" {% if profile.share_minutes %}checked{% endif %}> Workout minutes</label></p>
+        <p><label><input type="checkbox" name="share_steps" {% if profile.share_steps %}checked{% endif %}> Steps</label></p>
+        <button class="button" name="action" value="sharing">Save sharing</button>
+    </form>
+</div>
+<div>
+    {% for r in incoming %}
+    <form method="post" class="card row">{% csrf_token %}<input type="hidden" name="pk" value="{{ r.pk }}">
+        <span><b>{{ r.name }}</b> wants to connect</span>
+        <span><button class="button" name="action" value="accept">Accept</button> <button class="link" name="action" value="remove">Decline</button></span>
+    </form>
+    {% endfor %}
+    {% for b in buddies %}
+    <section class="card">
+        <div class="row">
+            {% if b.avatar %}<img class="avatar" src="{{ b.avatar.url }}" alt="">{% endif %}
+            <h2>{{ b.name }}</h2>
+            <form method="post">{% csrf_token %}<input type="hidden" name="pk" value="{{ b.pk }}"><button class="link" name="action" value="remove">Remove</button></form>
+        </div>
+        {% for label, value in b.stats %}<p>{{ value }} {{ label }} today</p>{% empty %}<p>Not sharing anything yet.</p>{% endfor %}
+    </section>
+    {% empty %}<p class="card">No friends connected yet.</p>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

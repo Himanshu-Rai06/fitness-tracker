@@ -3,7 +3,7 @@
 <form method="post" class="card narrow">
     <h1>Log in</h1>
     {% csrf_token %}{{ form.as_p }}
-    <button class="button">Log in</button>
+    <button class="button wide">Log in</button>
     <p><a href="{% url 'signup' %}">Create an account</a></p>
 </form>
 {% endblock %}

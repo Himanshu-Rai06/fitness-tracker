@@ -1,0 +1,18 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+<div class="row"><h1>History</h1><a class="button" href="{% url 'add_workout' %}">Add workout</a></div>
+<div class="split">
+{% for w in page %}
+<div class="card row">
+    <div><b>{{ w.get_type_display }}</b><br><small>{{ w.created_at|date:"d M, H:i" }}, {% widthratio w.duration_seconds 60 1 %} min, {{ w.calories }} cal</small></div>
+    <div class="row">
+        <a href="{% url 'edit_workout' w.pk %}">Edit</a>
+        <form method="post" action="{% url 'delete_workout' w.pk %}">{% csrf_token %}<button class="link">Delete</button></form>
+    </div>
+</div>
+{% empty %}<p class="card">No workouts yet. Start one from Train.</p>
+{% endfor %}
+</div>
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Newer</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Older</a>{% endif %}
+{% endblock %}

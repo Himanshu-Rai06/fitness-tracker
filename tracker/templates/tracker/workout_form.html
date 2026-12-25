@@ -1,9 +1,0 @@
-{% extends 'tracker/base.html' %}
-{% block content %}
-<form method="post" class="card narrow">
-    <h1>{% if editing %}Edit workout{% else %}Add workout{% endif %}</h1>
-    {% csrf_token %}{{ form.as_p }}
-    <button class="button">Save workout</button>
-    <p><a href="{% url 'goals' %}">Cancel</a></p>
-</form>
-{% endblock %}
